@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RamaCube — Index</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{box-sizing:border-box;}
+body{padding-top:52px;margin:0;}
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:#fff;border-bottom:1px solid #e5e7eb;
+  padding:0 12px;height:52px;
+  display:flex;align-items:center;flex-wrap:wrap;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:0.78em;box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+#nav-main{display:flex;align-items:center;gap:8px;}
+#nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.nav-sep{width:1px;height:28px;background:#e5e7eb;flex-shrink:0;margin:0 2px;}
+.mode-btn{
+  padding:5px 13px;border-radius:20px;border:none;cursor:pointer;
+  font-size:0.88em;font-weight:600;letter-spacing:.02em;
+  color:#6b7280;background:transparent;transition:all .15s;white-space:nowrap;
+}
+.mode-btn:hover{color:#374151;background:#f3f4f6;}
+.mode-btn.active{background:#3b82f6;color:#fff;}
+.sel-wrap{position:relative;display:inline-flex;align-items:center;}
+.sel-wrap::after{content:'▾';position:absolute;right:7px;pointer-events:none;color:#9ca3af;font-size:.75em;}
+.nav-sel{
+  padding:5px 22px 5px 9px;border-radius:7px;border:1px solid #e5e7eb;
+  background:#f9fafb;color:#374151;font-size:0.88em;cursor:pointer;
+  outline:none;appearance:none;transition:border-color .15s;
+}
+.nav-sel:hover,.nav-sel:focus{border-color:#3b82f6;background:#fff;}
+.nav-btn{
+  height:30px;padding:0 10px;border-radius:7px;border:1px solid #e5e7eb;
+  background:#f9fafb;color:#6b7280;display:inline-flex;align-items:center;
+  gap:5px;cursor:pointer;font-size:0.85em;font-weight:500;
+  transition:all .15s;white-space:nowrap;flex-shrink:0;
+}
+.nav-btn:hover{background:#f3f4f6;color:#374151;border-color:#d1d5db;}
+.nav-btn.go{background:#3b82f6;color:#fff;border-color:#3b82f6;padding:0 9px;}
+.nav-btn.go:hover{background:#2563eb;border-color:#2563eb;}
+.tog{
+  position:relative;width:38px;height:20px;border-radius:10px;
+  background:#d1d5db;cursor:pointer;transition:background .2s;flex-shrink:0;
+}
+.tog.on{background:#3b82f6;}
+.tog::after{
+  content:'';position:absolute;top:2px;left:2px;
+  width:16px;height:16px;border-radius:50%;
+  background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.tog.on::after{left:20px;}
+.tog-label{color:#6b7280;font-size:.85em;white-space:nowrap;}
+@media (orientation:portrait),(max-width:640px){
+  body{padding-top:96px;}
+  #nav{height:auto;padding:6px 12px;gap:0;flex-direction:column;align-items:flex-start;}
+  #nav-main{padding:4px 0;flex-wrap:wrap;gap:6px;}
+  #nav-right{margin-left:0;width:100%;padding:6px 0 4px;border-top:1px solid #e5e7eb;flex-wrap:wrap;gap:6px;}
+}
+</style>
+<style>
+.chip{display:inline-block;padding:4px 10px;margin:3px;border-radius:4px;text-decoration:none;font-size:.9em;color:#fff;}
+.sp{background:#6366f1;}.sp:hover{background:#4338ca;}
+.aa{background:#3b82f6;}.aa:hover{background:#1d4ed8;}
+.wc{background:#0891b2;}.wc:hover{background:#0e7490;}
+table.wt{border-collapse:collapse;margin-top:.5em;font-size:.9em;}
+table.wt th,table.wt td{border:1px solid #e5e7eb;padding:6px 12px;}
+table.wt th{background:#f3f4f6;}
+td.nm{font-weight:600;}
+div.wrap{max-width:960px;margin:2em auto;padding:0 1em;font-family:sans-serif;}
+</style>
+</head><body>
+<div id="nav">
+  <div id="nav-main">
+    <button class="mode-btn" id="full-rama-btn">Full Rama</button>
+    <button class="mode-btn" id="btn-1mer" onclick="setMode('1mer')">1-mer</button>
+    <button class="mode-btn" id="btn-2mer" onclick="setMode('2mer')">2-mer</button>
+    <div class="nav-sep"></div>
+    <div class="sel-wrap" id="aa1-wrap">
+      <select class="nav-sel" id="aa1"></select>
+    </div>
+    <div class="sel-wrap" id="aa2-wrap">
+      <select class="nav-sel" id="aa2"></select>
+    </div>
+    <button class="nav-btn" id="swap-btn" onclick="swapFocus()" title="Swap focus">
+      <i data-lucide="arrow-left-right" style="width:13px;height:13px;"></i>
+      <span id="focus-label">pos 1</span>
+    </button>
+    <button class="nav-btn go" onclick="doNav()" title="Navigate">
+      <i data-lucide="corner-down-left" style="width:14px;height:14px;"></i>
+    </button>
+  </div>
+  <div id="nav-right">
+    <div class="sel-wrap">
+      <select class="nav-sel" id="cs-sel" onchange="setCS(this.value)">
+        <option value="custom">Custom Rainbow</option>
+        <option value="Viridis">Viridis</option>
+        <option value="Plasma">Plasma</option>
+        <option value="Turbo">Turbo</option>
+        <option value="Hot">Hot</option>
+        <option value="Jet">Jet</option>
+        <option value="Cividis">Cividis</option>
+      </select>
+    </div>
+    <div class="sel-wrap">
+      <select class="nav-sel" id="norm-sel" onchange="setNorm(this.value)">
+        <option value="global">Colour Scaling: Entire Database</option>
+        <option value="aa" id="opt-aa">All Residues</option>
+        <option value="plot">This Plot</option>
+      </select>
+    </div>
+    <div class="nav-sep"></div>
+    <span class="tog-label">Axes</span>
+    <div class="tog" id="axes-tog" onclick="toggleAxes(this)"></div>
+  </div>
+</div>
+<div class="wrap">
+  <h1>RamaCube — Ramachandran φ/ψ/ω</h1>
+  <h2>Special datasets</h2><a href="all.html" class="chip sp">All Residues</a> <a href="glycine.html" class="chip sp">Glycine</a> <a href="proline.html" class="chip sp">Proline</a> <a href="preproline.html" class="chip sp">Pre-Proline</a>
+  <h2>1-mer</h2><a href="1mer_A.html" class="chip aa">A</a> <a href="1mer_C.html" class="chip aa">C</a> <a href="1mer_D.html" class="chip aa">D</a> <a href="1mer_E.html" class="chip aa">E</a> <a href="1mer_F.html" class="chip aa">F</a> <a href="1mer_G.html" class="chip aa">G</a> <a href="1mer_H.html" class="chip aa">H</a> <a href="1mer_I.html" class="chip aa">I</a> <a href="1mer_K.html" class="chip aa">K</a> <a href="1mer_L.html" class="chip aa">L</a> <a href="1mer_M.html" class="chip aa">M</a> <a href="1mer_N.html" class="chip aa">N</a> <a href="1mer_P.html" class="chip aa">P</a> <a href="1mer_Q.html" class="chip aa">Q</a> <a href="1mer_R.html" class="chip aa">R</a> <a href="1mer_S.html" class="chip aa">S</a> <a href="1mer_T.html" class="chip aa">T</a> <a href="1mer_V.html" class="chip aa">V</a> <a href="1mer_W.html" class="chip aa">W</a> <a href="1mer_Y.html" class="chip aa">Y</a>
+  <h2>Wildcard 2-mers</h2><table class='wt'><thead><tr><th>Amino acid</th><th>Preceded by any</th><th>Followed by any</th></tr></thead><tbody><tr><td class="nm">Alanine</td><td><a href="pre_A.html"  class="chip wc">pre-A</a></td><td><a href="post_A.html" class="chip wc">post-A</a></td></tr><tr><td class="nm">Cysteine</td><td><a href="pre_C.html"  class="chip wc">pre-C</a></td><td><a href="post_C.html" class="chip wc">post-C</a></td></tr><tr><td class="nm">Aspartate</td><td><a href="pre_D.html"  class="chip wc">pre-D</a></td><td><a href="post_D.html" class="chip wc">post-D</a></td></tr><tr><td class="nm">Glutamate</td><td><a href="pre_E.html"  class="chip wc">pre-E</a></td><td><a href="post_E.html" class="chip wc">post-E</a></td></tr><tr><td class="nm">Phenylalanine</td><td><a href="pre_F.html"  class="chip wc">pre-F</a></td><td><a href="post_F.html" class="chip wc">post-F</a></td></tr><tr><td class="nm">Glycine</td><td><a href="pre_G.html"  class="chip wc">pre-G</a></td><td><a href="post_G.html" class="chip wc">post-G</a></td></tr><tr><td class="nm">Histidine</td><td><a href="pre_H.html"  class="chip wc">pre-H</a></td><td><a href="post_H.html" class="chip wc">post-H</a></td></tr><tr><td class="nm">Isoleucine</td><td><a href="pre_I.html"  class="chip wc">pre-I</a></td><td><a href="post_I.html" class="chip wc">post-I</a></td></tr><tr><td class="nm">Lysine</td><td><a href="pre_K.html"  class="chip wc">pre-K</a></td><td><a href="post_K.html" class="chip wc">post-K</a></td></tr><tr><td class="nm">Leucine</td><td><a href="pre_L.html"  class="chip wc">pre-L</a></td><td><a href="post_L.html" class="chip wc">post-L</a></td></tr><tr><td class="nm">Methionine</td><td><a href="pre_M.html"  class="chip wc">pre-M</a></td><td><a href="post_M.html" class="chip wc">post-M</a></td></tr><tr><td class="nm">Asparagine</td><td><a href="pre_N.html"  class="chip wc">pre-N</a></td><td><a href="post_N.html" class="chip wc">post-N</a></td></tr><tr><td class="nm">Proline</td><td><a href="pre_P.html"  class="chip wc">pre-P</a></td><td><a href="post_P.html" class="chip wc">post-P</a></td></tr><tr><td class="nm">Glutamine</td><td><a href="pre_Q.html"  class="chip wc">pre-Q</a></td><td><a href="post_Q.html" class="chip wc">post-Q</a></td></tr><tr><td class="nm">Arginine</td><td><a href="pre_R.html"  class="chip wc">pre-R</a></td><td><a href="post_R.html" class="chip wc">post-R</a></td></tr><tr><td class="nm">Serine</td><td><a href="pre_S.html"  class="chip wc">pre-S</a></td><td><a href="post_S.html" class="chip wc">post-S</a></td></tr><tr><td class="nm">Threonine</td><td><a href="pre_T.html"  class="chip wc">pre-T</a></td><td><a href="post_T.html" class="chip wc">post-T</a></td></tr><tr><td class="nm">Valine</td><td><a href="pre_V.html"  class="chip wc">pre-V</a></td><td><a href="post_V.html" class="chip wc">post-V</a></td></tr><tr><td class="nm">Tryptophan</td><td><a href="pre_W.html"  class="chip wc">pre-W</a></td><td><a href="post_W.html" class="chip wc">post-W</a></td></tr><tr><td class="nm">Tyrosine</td><td><a href="pre_Y.html"  class="chip wc">pre-Y</a></td><td><a href="post_Y.html" class="chip wc">post-Y</a></td></tr></tbody></table>
+  <h2>2-mer dipeptide plots → <a href="https://moracore.github.io/RamaCube2/index.html">RamaCube2</a></h2>
+</div>
+<script>
+(function(){
+  var BASE_1MER="";
+  var BASE_2MER="https://moracore.github.io/RamaCube2/";
+  var AAS='ACDEFGHIKLMNPQRSTVWY'.split('');
+  var N_RAINBOW=[[0, "rgb(0,0,200)"], [0.125, "rgb(0,25,255)"], [0.25, "rgb(0,152,255)"], [0.375, "rgb(44,255,150)"], [0.5, "rgb(151,255,0)"], [0.625, "rgb(255,234,0)"], [0.75, "rgb(255,111,0)"], [0.875, "rgb(255,0,0)"], [1, "rgb(0,0,0)"]];
+  var CS={custom:N_RAINBOW,Viridis:'Viridis',Plasma:'Plasma',Turbo:'Turbo',Hot:'Hot',Jet:'Jet',Cividis:'Cividis'};
+  var CMAX_GLOBAL=9.0000,CMAX_AA=7.0000,CMAX_PLOT=5.0000;
+  var mode="full",focusPos=1,axesOn=false;
+  var AXES={
+    x:{range:[-180,180],title:'φ',tickvals:[-90,0,90]},
+    y:{range:[-180,180],title:'ψ',tickvals:[-90,0,90]},
+    z:{range:[-90,270], title:'ω',tickvals:[0,90,180]}
+  };
+
+  document.getElementById('full-rama-btn').onclick=function(){
+    location.href=BASE_1MER+'all.html';
+  };
+  document.getElementById('opt-aa').textContent='All Residues';
+
+  function pDiv(){return document.querySelector('.plotly-graph-div');}
+
+  function fillAA(sel,val){
+    sel.innerHTML='<option value="">Any</option>';
+    AAS.forEach(function(a){
+      var o=document.createElement('option');o.value=o.textContent=a;sel.appendChild(o);
+    });
+    if(val)sel.value=val;
+  }
+  fillAA(document.getElementById('aa1'),"");
+  fillAA(document.getElementById('aa2'),"");
+
+  window.setMode=function(m){
+    mode=m;
+    ['1mer','2mer'].forEach(function(b){
+      var el=document.getElementById('btn-'+b);
+      if(el)el.classList.toggle('active',b===m);
+    });
+    document.getElementById('aa2-wrap').style.display=m==='2mer'?'':'none';
+    document.getElementById('swap-btn').style.display=m==='2mer'?'':'none';
+  };
+
+  window.swapFocus=function(){
+    focusPos=focusPos===1?2:1;
+    document.getElementById('focus-label').textContent='pos '+focusPos;
+  };
+
+  window.doNav=function(){
+    var a1=document.getElementById('aa1').value;
+    var a2=document.getElementById('aa2').value;
+    if(mode==='1mer'){
+      location.href=BASE_1MER+(a1?'1mer_'+a1+'.html':'all.html');
+    }else{
+      if(a1&&a2)       location.href=BASE_2MER+'2mer_'+a1+a2+'_'+focusPos+'.html';
+      else if(a1&&!a2) location.href=BASE_1MER+'post_'+a1+'.html';
+      else if(!a1&&a2) location.href=BASE_1MER+'pre_'+a2+'.html';
+      else             location.href=BASE_1MER+'all.html';
+    }
+  };
+
+  window.setCS=function(v){
+    var d=pDiv();if(d)Plotly.restyle(d,{'marker.colorscale':[CS[v]||v]},[0]);
+  };
+  window.setNorm=function(v){
+    var cmax=v==='global'?CMAX_GLOBAL:v==='aa'?CMAX_AA:CMAX_PLOT;
+    var d=pDiv();if(d)Plotly.restyle(d,{'marker.cmin':[0],'marker.cmax':[cmax]},[0]);
+  };
+
+  function buildAxisUpdate(show){
+    var upd={};
+    Object.keys(AXES).forEach(function(a){
+      var ax=AXES[a];
+      upd['scene.'+a+'axis.showgrid']=show;
+      upd['scene.'+a+'axis.showline']=show;
+      upd['scene.'+a+'axis.showticklabels']=show;
+      upd['scene.'+a+'axis.zeroline']=false;
+      upd['scene.'+a+'axis.tickmode']='array';
+      upd['scene.'+a+'axis.tickvals']=ax.tickvals;
+      upd['scene.'+a+'axis.range']=ax.range;
+      upd['scene.'+a+'axis.title']={text:show?ax.title:''};
+    });
+    return upd;
+  }
+
+  window.toggleAxes=function(el){
+    axesOn=!axesOn;el.classList.toggle('on',axesOn);
+    var d=pDiv();if(!d)return;
+    Plotly.relayout(d,buildAxisUpdate(axesOn));
+  };
+
+  window.addEventListener('load',function(){
+    var d=pDiv();
+    if(d){
+      try{CMAX_PLOT=d.data[0].marker.cmax||CMAX_PLOT;}catch(e){}
+      Plotly.relayout(d,Object.assign({updatemenus:[]},buildAxisUpdate(false)));
+    }
+    lucide.createIcons();
+  });
+
+  setMode(mode);
+  document.getElementById('focus-label').textContent='pos '+focusPos;
+})();
+</script>
+</body></html>
