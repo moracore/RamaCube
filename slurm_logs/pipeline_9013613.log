@@ -1,0 +1,87 @@
+========================================
+  Step 1: Generate 1-mer, 2-mer, specials
+========================================
+DB      : /mnt/fastscratch/users/gtn/3mer/protein_geometry_2A.db
+Out1    : /mnt/fastscratch/users/gtn/3mer/RamaCube/  Out2: /mnt/fastscratch/users/gtn/3mer/RamaCube2/
+Bins φψ : 5.0° (1-mer/specials)  |  5.0° (2-mer)  |  2.0° fallback if peak < 20
+Bins ω  : 5.0°  |  min-count: 2
+JS      : CDN
+
+Table  : invariants_filtered
+posCol : True
+
+[index] querying ...
+  28,137 bins  |  10,785,010 residues
+  → index.html
+
+[1-mer] querying all 20 AAs ...
+  20 files written
+
+[2-mer pos1] querying all pairs ...
+  400 files written
+
+[2-mer pos2] querying all pairs ...
+  400 files written
+
+[index] writing repo2 index ...
+
+All done.
+  /mnt/fastscratch/users/gtn/3mer/RamaCube/: 61 files
+  /mnt/fastscratch/users/gtn/3mer/RamaCube2/: 801 files
+
+========================================
+  Step 2: Generate pre/post wildcards
+========================================
+  table=invariants_filtered  has_pos=True
+
+=== post_* (focal_pos=1) ===
+  wrote post_A.html  (8961 bins)
+  wrote post_C.html  (5697 bins)
+  wrote post_D.html  (9577 bins)
+  wrote post_E.html  (8205 bins)
+  wrote post_F.html  (7735 bins)
+  wrote post_G.html  (15853 bins)
+  wrote post_H.html  (7279 bins)
+  wrote post_I.html  (6030 bins)
+  wrote post_K.html  (8057 bins)
+  wrote post_L.html  (8144 bins)
+  wrote post_M.html  (5447 bins)
+  wrote post_N.html  (9310 bins)
+  wrote post_P.html  (3977 bins)
+  wrote post_Q.html  (7116 bins)
+  wrote post_R.html  (7821 bins)
+  wrote post_S.html  (9814 bins)
+  wrote post_T.html  (8028 bins)
+  wrote post_V.html  (6652 bins)
+  wrote post_W.html  (5660 bins)
+  wrote post_Y.html  (7756 bins)
+
+=== pre_* (focal_pos=2) ===
+  wrote pre_A.html  (8961 bins)
+  wrote pre_C.html  (5697 bins)
+  wrote pre_D.html  (9577 bins)
+  wrote pre_E.html  (8205 bins)
+  wrote pre_F.html  (7735 bins)
+  wrote pre_G.html  (15853 bins)
+  wrote pre_H.html  (7279 bins)
+  wrote pre_I.html  (6030 bins)
+  wrote pre_K.html  (8057 bins)
+  wrote pre_L.html  (8144 bins)
+  wrote pre_M.html  (5447 bins)
+  wrote pre_N.html  (9310 bins)
+  wrote pre_P.html  (3977 bins)
+  wrote pre_Q.html  (7116 bins)
+  wrote pre_R.html  (7821 bins)
+  wrote pre_S.html  (9814 bins)
+  wrote pre_T.html  (8028 bins)
+  wrote pre_V.html  (6652 bins)
+  wrote pre_W.html  (5660 bins)
+  wrote pre_Y.html  (7756 bins)
+
+Done — 40 wildcard pages in /mnt/fastscratch/users/gtn/3mer/RamaCube/
+
+========================================
+57M	/mnt/fastscratch/users/gtn/3mer/RamaCube
+279M	/mnt/fastscratch/users/gtn/3mer/RamaCube2
+  Pipeline complete.
+========================================
