@@ -1,0 +1,3 @@
+slurm_logs
+slurm_logs/*
+pipeline_*
